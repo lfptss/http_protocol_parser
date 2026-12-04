@@ -61,7 +61,7 @@ ltm rule /Common/http_parser_clientside {
         if {[catch {set CLIENT_VERSION [lindex [split $REQUEST_LINE " "] 2]}]} {
             log local1.warning "HTTP VERSION field misses ,recognized as HTTP/0.9"
             set CLIENT_VERSION "HTTP/0.9"
-            incr $req_offset_pointer 2
+            incr req_offset_pointer 2
         }
         if { $CLIENT_VERSION ne "HTTP/0.9" } {
             lappend REQ_FIELD_OFFSET_LIST [ list "client_version" , $req_offset_pointer , [string bytelength $CLIENT_VERSION] ]
